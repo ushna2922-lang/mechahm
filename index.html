@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamza Qureshi | Mechatronics & Systems Automation Engineer</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            bg: '#09090b',
+                            card: '#121214',
+                            border: '#1f1f23',
+                            accent: '#10b981', // Emerald tech glow
+                            accentHover: '#34d399',
+                            muted: '#71717a'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #09090b;
+        }
+        /* Custom subtle cybernetic grid background */
+        .grid-bg {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 30px 30px;
+            background-position: center center;
+        }
+        /* Pulse glow animation for diagnostic markers */
+        @keyframes subtleGlow {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+        .telemetry-pulse {
+            animation: subtleGlow 3s infinite ease-in-out;
+        }
+        /* Text styling */
+        .tech-shadow {
+            text-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+        }
+    </style>
+</head>
+<body class="text-zinc-100 antialiased overflow-x-hidden selection:bg-brand-accent selection:text-brand-bg">
+
+    <!-- Top Status Progress Bar -->
+    <div class="fixed top-0 left-0 right-0 h-[2px] bg-zinc-900 z-50">
+        <div id="scrollProgress" class="h-full bg-brand-accent w-0 transition-all duration-75"></div>
+    </div>
+
+    <!-- Sticky Navigation Header -->
+    <header class="fixed top-0 w-full z-40 bg-brand-bg/85 backdrop-blur-md border-b border-zinc-900/80">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <span class="h-2 w-2 rounded-full bg-brand-accent animate-pulse"></span>
+                <div class="flex flex-col">
+                    <span class="font-bold tracking-widest text-xs font-mono uppercase text-zinc-200">H.QURESHI</span>
+                    <span class="text-[9px] text-zinc-500 font-mono tracking-wider">PORTFOLIO.SYS.V2</span>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex items-center space-x-8 text-[11px] font-bold uppercase tracking-widest font-mono text-zinc-400">
+                <a href="#about" class="hover:text-brand-accent transition-colors">01 / Profile</a>
+                <a href="#skills" class="hover:text-brand-accent transition-colors">02 / Competency</a>
+                <a href="#projects" class="hover:text-brand-accent transition-colors">03 / Projects</a>
+                <a href="#experience" class="hover:text-brand-accent transition-colors">04 / Timeline</a>
+                <a href="#contact" class="hover:text-brand-accent transition-colors">05 / Transmit</a>
+            </nav>
+
+            <div>
+                <a href="#contact" class="px-5 py-2.5 bg-brand-accent/5 border border-brand-accent/20 hover:bg-brand-accent hover:text-brand-bg text-brand-accent text-xs font-mono font-bold uppercase tracking-widest transition-all duration-300 rounded-lg">
+                    Contact
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero / Telemetry Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 grid-bg overflow-hidden">
+        <!-- Radial shadow drop to mask grid borders smoothly -->
+        <div class="absolute inset-0 bg-radial-gradient pointer-events-none" style="background: radial-gradient(circle, transparent 40%, #09090b 95%);"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center z-10 w-full py-12">
+            
+            <!-- Left Side: Engineering Profile Intro -->
+            <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center space-x-2 bg-zinc-900/90 border border-zinc-800 px-3 py-1 rounded-lg font-mono">
+                    <span class="text-brand-accent text-xs">●</span>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-zinc-400">Location: Faisalabad, Pakistan // Status: Active</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-none">
+                    Hamza Qureshi <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent via-emerald-400 to-cyan-500">
+                        Mechatronics Engineer
+                    </span>
+                </h1>
+
+                <p class="text-sm sm:text-base text-zinc-400 max-w-xl leading-relaxed">
+                    Developing modern system controllers by intersecting structural mechanics, analog electronics, and real-time controller software. Specializing in smart automation systems, embedded software firmware, and robust industrial control.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="#projects" class="px-6 py-4 bg-brand-accent hover:bg-brand-accentHover text-brand-bg font-bold rounded-lg text-center text-xs tracking-widest uppercase transition-all duration-300 font-mono">
+                        View System Diagnostics
+                    </a>
+                    <a href="#contact" class="px-6 py-4 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 text-white font-bold rounded-lg text-center text-xs tracking-widest uppercase transition-all duration-300 font-mono">
+                        Request System Spec
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Side: Live Interactive Telemetry UI Dashboard -->
+            <div class="lg:col-span-5">
+                <div class="bg-brand-card border border-brand-border rounded-lg p-6 shadow-2xl relative">
+                    <div class="absolute inset-0 bg-gradient-to-b from-brand-accent/[0.02] to-transparent pointer-events-none"></div>
+                    
+                    <div class="flex items-center justify-between pb-4 border-b border-zinc-900 mb-6">
+                        <div class="flex items-center space-x-2">
+                            <span class="h-2 w-2 rounded-full bg-brand-accent animate-ping"></span>
+                            <span class="text-xs font-mono font-bold uppercase tracking-wider text-zinc-300">SYSTEMS_DIAGNOSTICS</span>
+                        </div>
+                        <span class="text-[10px] font-mono text-zinc-600">RT_OS_01</span>
+                    </div>
+
+                    <div class="space-y-4 font-mono text-xs text-zinc-400">
+                        <!-- Simulated Diagnostic telemetry feeds -->
+                        <div class="flex justify-between border-b border-zinc-900/60 pb-2">
+                            <span class="text-zinc-600">PROCESSOR STATE</span>
+                            <span class="text-brand-accent">READY_STABLE</span>
+                        </div>
+                        <div class="flex justify-between border-b border-zinc-900/60 pb-2">
+                            <span class="text-zinc-600">PLC POLLING INTERVAL</span>
+                            <span class="text-zinc-300">1.24 ms</span>
+                        </div>
+                        <div class="flex justify-between border-b border-zinc-900/60 pb-2">
+                            <span class="text-zinc-600">ACTIVE CONTROLLERS</span>
+                            <span class="text-zinc-300">Arduino UNO / ESP32</span>
+                        </div>
+                        <div class="flex justify-between border-b border-zinc-900/60 pb-2">
+                            <span class="text-zinc-600">COMPILER TARGET</span>
+                            <span class="text-zinc-300">C++ / Bare Metal</span>
+                        </div>
+                        
+                        <!-- Mini Interactive Waveform Visualizer -->
+                        <div class="pt-4">
+                            <span class="text-[10px] text-zinc-600 uppercase tracking-widest block mb-2">Simulated Controller Waveform [PID]</span>
+                            <div class="h-16 flex items-end justify-between gap-1 border-b border-zinc-800 pb-1">
+                                <div class="bg-brand-accent/10 hover:bg-brand-accent w-full transition-all duration-300 h-[60%]"></div>
+                                <div class="bg-brand-accent/20 hover:bg-brand-accent w-full transition-all duration-300 h-[80%]"></div>
+                                <div class="bg-brand-accent/40 hover:bg-brand-accent w-full transition-all duration-300 h-[45%]"></div>
+                                <div class="bg-brand-accent/60 hover:bg-brand-accent w-full transition-all duration-300 h-[95%]"></div>
+                                <div class="bg-brand-accent/80 hover:bg-brand-accent w-full transition-all duration-300 h-[70%]"></div>
+                                <div class="bg-brand-accent/40 hover:bg-brand-accent w-full transition-all duration-300 h-[30%]"></div>
+                                <div class="bg-brand-accent/20 hover:bg-brand-accent w-full transition-all duration-300 h-[55%]"></div>
+                                <div class="bg-brand-accent/10 hover:bg-brand-accent w-full transition-all duration-300 h-[90%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About / Identity Section -->
+    <section id="about" class="py-24 bg-zinc-950 border-t border-zinc-900/80">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+                
+                <!-- Graphic Side -->
+                <div class="lg:col-span-5 relative">
+                    <div class="absolute -inset-1 rounded-lg bg-gradient-to-r from-brand-accent to-cyan-500 opacity-10 blur-xl"></div>
+                    <div class="relative bg-brand-card border border-brand-border p-8 rounded-lg aspect-square flex flex-col justify-between overflow-hidden">
+                        <div class="absolute inset-0 opacity-[0.03] grid-bg"></div>
+                        <div class="flex justify-between items-start font-mono text-[10px] text-zinc-500">
+                            <span>[AXIS_CALIBRATION_OK]</span>
+                            <span>VER 1.0.4</span>
+                        </div>
+                        
+                        <!-- Central Schematic Graphic -->
+                        <div class="my-auto py-8 flex justify-center items-center">
+                            <svg class="w-40 h-40 text-zinc-800 animate-[spin_25s_linear_infinite]" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="50" cy="50" r="45" stroke-dasharray="4 4" />
+                                <circle cx="50" cy="50" r="30" />
+                                <polygon points="50,25 65,60 35,60" />
+                                <line x1="50" y1="10" x2="50" y2="90" />
+                                <line x1="10" y1="50" x2="90" y2="50" />
+                            </svg>
+                        </div>
+
+                        <div>
+                            <span class="text-xs font-mono text-zinc-500">Faisalabad, Pakistan // 2026</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Side -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="space-y-2">
+                        <span class="text-brand-accent text-xs uppercase tracking-widest font-semibold font-mono">01 // Identity</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">System Integration Philosophy</h2>
+                    </div>
+                    
+                    <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+                        I am a Mechatronics Engineer with a deep interest in robotics, industrial automation, and embedded systems design. I focus on combining robust mechanical design with reliable electronics and optimized programming to construct intelligent, physical solutions.
+                    </p>
+                    
+                    <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+                        My primary aim centers on translating abstract code into high-efficiency real-world action. I am continually polishing my competencies in low-level microcontrollers, modular CAD assemblies, and deterministic automation loops that handle continuous runtime tasks with stability.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-zinc-900">
+                        <div class="flex items-start space-x-3">
+                            <svg class="w-5 h-5 text-brand-accent mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <div>
+                                <h4 class="text-xs font-bold text-zinc-200 uppercase tracking-wide">Mechatronic Synergy</h4>
+                                <p class="text-[11px] text-zinc-500 mt-0.5">Merging hardware structures with dynamic analog instrumentation.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <svg class="w-5 h-5 text-brand-accent mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <div>
+                                <h4 class="text-xs font-bold text-zinc-200 uppercase tracking-wide">Automation Engineering</h4>
+                                <p class="text-[11px] text-zinc-500 mt-0.5">Creating modular system diagnostics to increase process safety.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills / Stack Section -->
+    <section id="skills" class="py-24 bg-brand-bg border-t border-zinc-900/80">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-accent text-xs uppercase tracking-widest font-semibold font-mono">02 // Stack</span>
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-2">Technical Execution Capabilities</h2>
+                <p class="text-zinc-500 text-xs sm:text-sm mt-3">An engineering layout indicating direct competencies across hardware layers and logic programming.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Category 1 -->
+                <div class="bg-brand-card border border-brand-border p-8 rounded-lg hover:border-zinc-800 transition-all duration-300">
+                    <div class="h-10 w-10 rounded-lg bg-brand-accent/5 flex items-center justify-center mb-6 border border-brand-accent/20">
+                        <svg class="w-5 h-5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                    </div>
+                    <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-2">Core Engineering</h3>
+                    <p class="text-[11px] text-zinc-500 mb-6 leading-relaxed">Developing and designing stable hardware setups coupled with safety systems.</p>
+                    
+                    <ul class="space-y-3.5 text-xs text-zinc-400 font-mono">
+                        <li class="flex justify-between items-center"><span>Robotics Design</span> <span class="text-brand-accent text-[10px]">[SYSTEM]</span></li>
+                        <li class="flex justify-between items-center"><span>Automation & Control</span> <span class="text-brand-accent text-[10px]">[PID_STABLE]</span></li>
+                        <li class="flex justify-between items-center"><span>PLC Programming</span> <span class="text-zinc-600 text-[10px]">[Siemens Basic]</span></li>
+                        <li class="flex justify-between items-center"><span>Embedded Systems</span> <span class="text-brand-accent text-[10px]">[Arduino/ESP32]</span></li>
+                    </ul>
+                </div>
+
+                <!-- Category 2 -->
+                <div class="bg-brand-card border border-brand-border p-8 rounded-lg hover:border-zinc-800 transition-all duration-300">
+                    <div class="h-10 w-10 rounded-lg bg-brand-accent/5 flex items-center justify-center mb-6 border border-brand-accent/20">
+                        <svg class="w-5 h-5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    </div>
+                    <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-2">Programming</h3>
+                    <p class="text-[11px] text-zinc-500 mb-6 leading-relaxed">Building software nodes and scripting routines to parse diagnostic data streams.</p>
+                    
+                    <ul class="space-y-3.5 text-xs text-zinc-400 font-mono">
+                        <li class="flex justify-between items-center"><span>C / C++ Code</span> <span class="text-brand-accent text-[10px]">[MCU_CORE]</span></li>
+                        <li class="flex justify-between items-center"><span>Python Automation</span> <span class="text-zinc-600 text-[10px]">[Basic Scripting]</span></li>
+                        <li class="flex justify-between items-center"><span>MATLAB Modeling</span> <span class="text-zinc-600 text-[10px]">[Simulink Target]</span></li>
+                    </ul>
+                </div>
+
+                <!-- Category 3 -->
+                <div class="bg-brand-card border border-brand-border p-8 rounded-lg hover:border-zinc-800 transition-all duration-300">
+                    <div class="h-10 w-10 rounded-lg bg-brand-accent/5 flex items-center justify-center mb-6 border border-brand-accent/20">
+                        <svg class="w-5 h-5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                    </div>
+                    <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-2">Tools & Environments</h3>
+                    <p class="text-[11px] text-zinc-500 mb-6 leading-relaxed">Utilizing 3D design assemblies and electronic test software models.</p>
+                    
+                    <ul class="space-y-3.5 text-xs text-zinc-400 font-mono">
+                        <li class="flex justify-between items-center"><span>SolidWorks</span> <span class="text-brand-accent text-[10px]">[3D_CAD]</span></li>
+                        <li class="flex justify-between items-center"><span>Fusion 360</span> <span class="text-brand-accent text-[10px]">[CAD/CAM]</span></li>
+                        <li class="flex justify-between items-center"><span>Proteus Suite</span> <span class="text-zinc-600 text-[10px]">[Circuit Sim]</span></li>
+                        <li class="flex justify-between items-center"><span>Arduino IDE</span> <span class="text-brand-accent text-[10px]">[Firmware Compilation]</span></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 bg-zinc-950 border-t border-zinc-900/80">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+                <div>
+                    <span class="text-brand-accent text-xs uppercase tracking-widest font-semibold font-mono">03 // Systems</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-2">Functional Prototypes & Designs</h2>
+                </div>
+                <p class="text-zinc-500 text-xs sm:text-sm max-w-sm mt-4 md:mt-0 leading-relaxed font-mono">
+                    Click "Analyze System Blueprint" below to view structural parameters and system data.
+                </p>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Project 1: Smart Conveyor Belt -->
+                <div class="group bg-brand-card border border-brand-border rounded-lg overflow-hidden flex flex-col justify-between hover:border-zinc-800 transition-all duration-300">
+                    <div class="p-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-mono text-brand-accent bg-brand-accent/5 px-2 py-0.5 border border-brand-accent/20 rounded-lg">[PROJECT_01]</span>
+                            <span class="text-[10px] font-mono text-zinc-500">Automation</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2 group-hover:text-brand-accent transition-colors">Smart Conveyor Sorting System</h3>
+                        <p class="text-xs text-zinc-400 mb-6 leading-relaxed">
+                            An automated sorting conveyor setup tracking physical objects and sorting them dynamically by physical profile dimensions using integrated IR sensors and stepper motor controllers.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] font-mono px-2 py-1 bg-zinc-900 border border-zinc-800 text-zinc-400">Arduino UNO</span>
+                            <span class="text-[10px] font-mono px-2 py-1 bg-zinc-900 border border-zinc-800 text-zinc-400">IR Sensor Arrays</span>
+                            <span class="text-[10px] font-mono px-2 py-1 bg-zinc-900 border border-zinc-800 text-zinc-400">DC Motor Control</span>
+                        </div>
+                    </div>
+                    <div class="px-8 pb-8">
+                        <button onclick="openProjectModal(0)" class="w-full py-3 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 text-[10px] font-bold tracking-wider uppercase text-zinc-200 rounded-lg transition-all duration-300 font-mono">
+                            Analyze System Blueprint
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 2: Home Automation System -->
+                <div class="group bg-brand-card border border-brand-border rounded-lg overflow-hidden flex flex-col justify-between hover:border-zinc-800 transition-all duration-300">
+                    <div class="p-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-mono text-brand-accent bg-brand-accent/5 px-2 py-0.5 border border-brand-accent/20 rounded-lg">[PROJECT_02]</span>
+                            <span class="text-[10px] font-mono text-zinc-500">Embedded IoT</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2 group-hover:text-brand-accent transition-colors">IoT-Based Home Automation</h3>
+                        <p class="text-xs text-zinc-400 mb-6 leading-relaxed">
+                            A smart, low-latency device manager interface communicating sensor reads and relay instructions securely over wireless WiFi gateways through micro-controllers.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] font-mono px-2 py-1 bg-zinc-900 border border-zinc-800 text-zinc-400">ESP32 SoC</span>
+                            <span class="text-[10px] font-mono px-2 py-1 bg-zinc-900 border border-zinc-800 text-zinc-400">Relay Modules</span>
+                            <span class="text-[10px] font-mono px-2 py-1 bg-zinc-900 border border-zinc-800 text-zinc-400">HTTP / Web Dashboard</span>
+                        </div>
+                    </div>
+                    <div class="px-8 pb-8">
+                        <button onclick="openProjectModal(1)" class="w-full py-3 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 text-[10px] font-bold tracking-wider uppercase text-zinc-200 rounded-lg transition-all duration-300 font-mono">
+                            Analyze System Blueprint
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 3: 3 DOF Robotic Arm -->
+                <div class="group bg-brand-card border border-brand-border rounded-lg overflow-hidden flex flex-col justify-between hover:border-zinc-800 transition-all duration-300">
+                    <div class="p-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-mono text-brand-accent bg-brand-accent/5 px-2 py-0.5 border border-brand-accent/20 rounded-lg">[PROJECT_03]</span>
+                            <span class="text-[10px] font-mono text-zinc-500">Robotics</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2 group-hover:text-brand-accent transition-colors">3 DOF Robotic Arm Controller</h3>
+                        <p class="text-xs text-zinc-400 mb-6 leading-relaxed">
+                            A kinematic test rig demonstrating 3-axis positional articulation and pick-and-place capabilities driven by optimized pulse-width servo loops.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] font-mono px-2 py-1 bg-zinc-900 border border-zinc-800 text-zinc-400">Arduino Platform</span>
+                            <span class="text-[10px] font-mono px-2 py-1 bg-zinc-900 border border-zinc-800 text-zinc-400">PWM Servo Logic</span>
+                            <span class="text-[10px] font-mono px-2 py-1 bg-zinc-900 border border-zinc-800 text-zinc-400">Kinematics Simulation</span>
+                        </div>
+                    </div>
+                    <div class="px-8 pb-8">
+                        <button onclick="openProjectModal(2)" class="w-full py-3 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 text-[10px] font-bold tracking-wider uppercase text-zinc-200 rounded-lg transition-all duration-300 font-mono">
+                            Analyze System Blueprint
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 4: Temp & Humidity Logger -->
+                <div class="group bg-brand-card border border-brand-border rounded-lg overflow-hidden flex flex-col justify-between hover:border-zinc-800 transition-all duration-300">
+                    <div class="p-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-mono text-brand-accent bg-brand-accent/5 px-2 py-0.5 border border-brand-accent/20 rounded-lg">[PROJECT_04]</span>
+                            <span class="text-[10px] font-mono text-zinc-500">Instrumentation</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2 group-hover:text-brand-accent transition-colors">Micro-Environment Monitoring Hub</h3>
+                        <p class="text-xs text-zinc-400 mb-6 leading-relaxed">
+                            A real-time environmental instrumentation array feeding clean dynamic signals to LCD modules and checking safety limit thresholds to activate sirens.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] font-mono px-2 py-1 bg-zinc-900 border border-zinc-800 text-zinc-400">DHT11 Sensor</span>
+                            <span class="text-[10px] font-mono px-2 py-1 bg-zinc-900 border border-zinc-800 text-zinc-400">LCD Controller</span>
+                            <span class="text-[10px] font-mono px-2 py-1 bg-zinc-900 border border-zinc-800 text-zinc-400">Buzzer Alert Line</span>
+                        </div>
+                    </div>
+                    <div class="px-8 pb-8">
+                        <button onclick="openProjectModal(3)" class="w-full py-3 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 text-[10px] font-bold tracking-wider uppercase text-zinc-200 rounded-lg transition-all duration-300 font-mono">
+                            Analyze System Blueprint
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Details System Diagnostic Modal (Rendered Over Body) -->
+    <div id="projectModal" class="fixed inset-0 z-50 overflow-y-auto hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+            <!-- Modal Backdrop Blur Overlay -->
+            <div id="modalOverlay" class="fixed inset-0 transition-opacity bg-black/90 backdrop-blur-sm" aria-hidden="true"></div>
+
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+            <!-- Modal Content Core Panel -->
+            <div class="inline-block align-bottom bg-brand-card border border-brand-border text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-2xl sm:w-full rounded-lg">
+                
+                <!-- Header Status Area -->
+                <div class="px-6 py-4 bg-zinc-950 border-b border-brand-border flex items-center justify-between">
+                    <span id="modalProjCode" class="text-xs font-mono text-brand-accent font-bold tracking-widest">[SYSTEM_READ]</span>
+                    <button onclick="closeProjectModal()" class="text-zinc-500 hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+
+                <!-- Body Content Area -->
+                <div class="p-8 space-y-6">
+                    <div>
+                        <h3 id="modalProjTitle" class="text-xl font-extrabold text-white">Project Title</h3>
+                        <p id="modalProjApplication" class="text-xs text-brand-accent font-mono font-medium mt-1 uppercase tracking-wider">Subcategory</p>
+                    </div>
+
+                    <!-- Problem & Solution Split Fields -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-zinc-900">
+                        <div>
+                            <h4 class="text-xs font-bold text-zinc-300 uppercase tracking-widest mb-2 font-mono">// Objective Check</h4>
+                            <p id="modalProjProblem" class="text-xs text-zinc-400 leading-relaxed">Details...</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-zinc-300 uppercase tracking-widest mb-2 font-mono">// Implementation System</h4>
+                            <p id="modalProjSolution" class="text-xs text-zinc-400 leading-relaxed">Details...</p>
+                        </div>
+                    </div>
+
+                    <!-- Tech Stack Badges & Field Application -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-zinc-900">
+                        <div>
+                            <h4 class="text-xs font-bold text-zinc-300 uppercase tracking-widest mb-2 font-mono">// Targeted Tech Stack</h4>
+                            <div id="modalProjStack" class="flex flex-wrap gap-2 pt-1">
+                                <!-- Dynamic Badges rendered via script -->
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-zinc-300 uppercase tracking-widest mb-2 font-mono">// Industrial Application</h4>
+                            <p id="modalProjImpact" class="text-xs text-zinc-400 leading-relaxed">Details...</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Footer area -->
+                <div class="px-6 py-4 bg-zinc-950 border-t border-brand-border flex justify-end">
+                    <button onclick="closeProjectModal()" class="px-5 py-2 bg-zinc-900 hover:bg-zinc-855 border border-zinc-800 text-xs font-bold uppercase tracking-wider text-zinc-300 rounded-lg font-mono">
+                        Terminate Session
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Experience / Timeline Section -->
+    <!-- Experience / Timeline Section -->
+    <section id="experience" class="py-24 bg-brand-bg border-t border-zinc-900/80">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-accent text-xs uppercase tracking-widest font-semibold font-mono">04 // Timeline</span>
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-2">Engineering Exposure</h2>
+                <p class="text-zinc-500 text-xs sm:text-sm mt-3">A structural roadmap indicating hardware systems integration and development.</p>
+            </div>
+
+            <!-- Responsive Timeline Track Container -->
+            <div class="relative max-w-6xl mx-auto mt-12">
+                <!-- Desktop Horizontal Connecting Track Line -->
+                <div class="hidden md:block absolute top-[19px] h-[1px] bg-zinc-800 z-0" style="left: 16%; right: 16%;"></div>
+                
+                <!-- Mobile Vertical Connecting Track Line -->
+                <div class="absolute md:hidden top-0 bottom-0 left-4 w-[1px] bg-zinc-800 z-0"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+                    
+                    <!-- Timeline Node 1 -->
+                    <div class="relative pl-10 md:pl-0 flex flex-col items-start md:items-center text-left md:text-center group">
+                        <!-- Node Indicator (Centered above card on desktop, aligned left on mobile) -->
+                        <div class="absolute left-2.5 md:left-1/2 md:-translate-x-1/2 top-1 md:top-3 w-3 h-3 rounded-full bg-brand-bg border-2 border-brand-accent z-20 telemetry-pulse"></div>
+                        
+                        <div class="md:mt-10 w-full">
+                            <span class="text-[10px] font-bold font-mono text-brand-accent uppercase tracking-widest block mb-3">Phase 01 // Academics</span>
+                            <div class="bg-brand-card border border-brand-border p-6 rounded-lg hover:border-zinc-800 transition-all duration-300 h-full">
+                                <h3 class="text-xs font-bold text-white uppercase tracking-wider">Coursework & Embedded Systems</h3>
+                                <p class="text-[10px] text-zinc-500 mt-1">Automation & Logic Architectures</p>
+                                <p class="text-xs text-zinc-400 mt-4 leading-relaxed">
+                                    Completed structured coursework in basic automation loops, analogue operational amplifiers, and microcontroller firmware. Deployed firmware scripts matching core mechatronic layouts.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Node 2 -->
+                    <div class="relative pl-10 md:pl-0 flex flex-col items-start md:items-center text-left md:text-center group">
+                        <!-- Node Indicator -->
+                        <div class="absolute left-2.5 md:left-1/2 md:-translate-x-1/2 top-1 md:top-3 w-3 h-3 rounded-full bg-brand-bg border-2 border-zinc-850 z-20 transition-all duration-300 group-hover:border-brand-accent"></div>
+                        
+                        <div class="md:mt-10 w-full">
+                            <span class="text-[10px] font-bold font-mono text-zinc-500 group-hover:text-brand-accent transition-colors uppercase tracking-widest block mb-3">Phase 02 // CAD Modeling</span>
+                            <div class="bg-brand-card border border-brand-border p-6 rounded-lg hover:border-zinc-800 transition-all duration-300 h-full">
+                                <h3 class="text-xs font-bold text-white uppercase tracking-wider">Parametric Assembly Design</h3>
+                                <p class="text-[10px] text-zinc-500 mt-1">Structural Modeling & Dynamic Fits</p>
+                                <p class="text-xs text-zinc-400 mt-4 leading-relaxed">
+                                    Engineered parametric part linkages and full 3D mechatronic system assemblies inside SolidWorks and Fusion 360, focusing on collision clearance and motion profiles.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Node 3 -->
+                    <div class="relative pl-10 md:pl-0 flex flex-col items-start md:items-center text-left md:text-center group">
+                        <!-- Node Indicator -->
+                        <div class="absolute left-2.5 md:left-1/2 md:-translate-x-1/2 top-1 md:top-3 w-3 h-3 rounded-full bg-brand-bg border-2 border-zinc-855 z-20 transition-all duration-300 group-hover:border-brand-accent"></div>
+                        
+                        <div class="md:mt-10 w-full">
+                            <span class="text-[10px] font-bold font-mono text-zinc-500 group-hover:text-brand-accent transition-colors uppercase tracking-widest block mb-3">Phase 03 // Competition</span>
+                            <div class="bg-brand-card border border-brand-border p-6 rounded-lg hover:border-zinc-800 transition-all duration-300 h-full">
+                                <h3 class="text-xs font-bold text-white uppercase tracking-wider">Robotics Challenge Trials</h3>
+                                <p class="text-[10px] text-zinc-500 mt-1">Coordinating Actuator Payload Lines</p>
+                                <p class="text-xs text-zinc-400 mt-4 leading-relaxed">
+                                    Participated in introductory university robotic trials. Assisted with sensor line calibration and mechanical framing adjustments under rigid runtime constraints.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Communications Section -->
+    <section id="contact" class="py-24 bg-zinc-950 border-t border-zinc-900/80 grid-bg">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+                
+                <!-- Text / Direct Links -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div class="space-y-3">
+                        <span class="text-brand-accent text-xs uppercase tracking-widest font-semibold font-mono">05 // Link Established</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">Let’s Build Something Smart Together</h2>
+                        <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                            Have an automation constraint, sensor system request, or a mechatronics design concept? Transmit your parameters below to initialize communication.
+                        </p>
+                    </div>
+
+                    <!-- Direct Card Contact Targets -->
+                    <div class="space-y-4 pt-4">
+                        <a href="mailto:hamza.qureshi.engineer@gmail.com" class="flex items-center space-x-4 p-4 bg-brand-card border border-brand-border hover:border-zinc-800 rounded-lg transition-all duration-300">
+                            <div class="h-10 w-10 bg-zinc-900/90 flex items-center justify-center border border-zinc-800 rounded-lg">
+                                <svg class="w-5 h-5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-zinc-500 uppercase tracking-widest font-mono">Email Endpoint</p>
+                                <p class="text-xs sm:text-sm font-bold text-white font-mono">hamza.qureshi.engineer@gmail.com</p>
+                            </div>
+                        </a>
+
+                        <a href="https://wa.me/923001234567" target="_blank" class="flex items-center space-x-4 p-4 bg-brand-card border border-brand-border hover:border-zinc-800 rounded-lg transition-all duration-300">
+                            <div class="h-10 w-10 bg-zinc-900/90 flex items-center justify-center border border-zinc-800 rounded-lg">
+                                <svg class="w-5 h-5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-zinc-500 uppercase tracking-widest font-mono">Direct Dial / WA</p>
+                                <p class="text-xs sm:text-sm font-bold text-white font-mono">+92 300 1234567</p>
+                            </div>
+                        </a>
+
+                        <div class="flex gap-4">
+                            <a href="https://linkedin.com/in/hamza-qureshi-mechatronics" target="_blank" class="flex-1 flex items-center space-x-3 p-4 bg-brand-card border border-brand-border hover:border-zinc-800 rounded-lg transition-all duration-300">
+                                <div class="h-8 w-8 bg-zinc-900 flex items-center justify-center border border-zinc-800 rounded-lg">
+                                    <svg class="w-4.5 h-4.5 text-brand-accent" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                                </div>
+                                <span class="text-xs font-mono text-zinc-400">LinkedIn Profile</span>
+                            </a>
+                            <a href="https://github.com/hamzaqureshi-eng" target="_blank" class="flex-1 flex items-center space-x-3 p-4 bg-brand-card border border-brand-border hover:border-zinc-800 rounded-lg transition-all duration-300">
+                                <div class="h-8 w-8 bg-zinc-900 flex items-center justify-center border border-zinc-800 rounded-lg">
+                                    <svg class="w-4.5 h-4.5 text-brand-accent" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                                </div>
+                                <span class="text-xs font-mono text-zinc-400">GitHub Code Repo</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Standard Structured Form Box -->
+                <div class="lg:col-span-7 bg-brand-card border border-brand-border p-8 rounded-lg relative">
+                    <form id="contactForm" class="space-y-6 relative z-10" onsubmit="handleFormSubmit(event)">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-[10px] font-bold uppercase tracking-widest text-zinc-400 font-mono">Name / Designation</label>
+                                <input type="text" required class="w-full bg-zinc-900 border border-zinc-800 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/20 text-white rounded-lg px-4 py-3 text-xs sm:text-sm outline-none transition-all duration-200" placeholder="e.g. John Doe">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-[10px] font-bold uppercase tracking-widest text-zinc-400 font-mono">Transmission Target</label>
+                                <input type="email" required class="w-full bg-zinc-900 border border-zinc-800 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/20 text-white rounded-lg px-4 py-3 text-xs sm:text-sm outline-none transition-all duration-200" placeholder="e.g. contact@client.com">
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-bold uppercase tracking-widest text-zinc-400 font-mono">Design Scope Subject</label>
+                            <input type="text" required class="w-full bg-zinc-900 border border-zinc-800 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/20 text-white rounded-lg px-4 py-3 text-xs sm:text-sm outline-none transition-all duration-200" placeholder="e.g. Custom Automated Sortation Inquiry">
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-bold uppercase tracking-widest text-zinc-400 font-mono">Structural Specification Brief</label>
+                            <textarea required rows="4" class="w-full bg-zinc-900 border border-zinc-800 focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/20 text-white rounded-lg px-4 py-3 text-xs sm:text-sm outline-none transition-all duration-200 resize-none" placeholder="Provide electrical sensor needs, dimensional limits, or project targets..."></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 bg-brand-accent hover:bg-brand-accentHover text-brand-bg font-bold rounded-lg text-xs tracking-widest uppercase transition-all duration-300 font-mono">
+                            Transmit Specs Array
+                        </button>
+                    </form>
+                    
+                    <!-- SUCCESS DIALOGUE OVERLAY -->
+                    <div id="formSuccess" class="hidden absolute inset-0 bg-brand-card/95 flex flex-col items-center justify-center text-center p-8 z-20">
+                        <div class="h-12 w-12 rounded-full bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <h3 class="text-base font-bold text-white mb-2">Parameters Transmitted</h3>
+                        <p class="text-xs text-zinc-400 max-w-sm leading-relaxed font-mono">
+                            The diagnostics routine has received your transmission parameters and mapped them to hamza.qureshi.engineer@gmail.com.
+                        </p>
+                        <button onclick="resetForm()" class="mt-6 px-4 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-[10px] font-bold uppercase tracking-wider text-zinc-300 rounded-lg font-mono">
+                            Transceive New Message
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Area -->
+    <footer class="bg-brand-bg border-t border-zinc-900 py-12">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between text-zinc-600 text-[11px] font-mono">
+            <p>&copy; 2026 Hamza Qureshi. Faisalabad, Pakistan. Core systems online.</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="#about" class="hover:text-zinc-300 transition-colors">Calibration</a>
+                <a href="#skills" class="hover:text-zinc-300 transition-colors">Stack diagnostics</a>
+                <a href="#projects" class="hover:text-zinc-300 transition-colors">Subsystems</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Control Scripts -->
+    <script>
+        // Interactive Project Details Database (Tailored for Hamza Qureshi)
+        const projectsDb = [
+            {
+                code: "[BLUEPRINT_01]",
+                title: "Smart Conveyor Sorting System",
+                application: "Industrial Automation & Sizing Logic",
+                problem: "Traditional packaging queues struggle to reliably classify physical components based on height profiles without relying on high-cost PLC arrays.",
+                solution: "Designed and built an active conveyancer driven by an Arduino UNO. Integrated highly reactive IR sensor frames to calculate structural height profiles, paired with responsive servo actuators routing targets seamlessly to distinct output bins.",
+                stack: ["Arduino UNO", "IR Array Interfacing", "DC Motor Control", "Dynamic Logic Sortation"],
+                impact: "Constructed a compact mechanical sortation system with solid cycle timing, illustrating efficient mechatronic feedback principles."
+            },
+            {
+                code: "[BLUEPRINT_02]",
+                title: "IoT-Based Home Automation",
+                application: "Low-Latency Local Gateways & Relay Modules",
+                problem: "Standard domestic automation loops suffer from communication bottlenecks and high data processing overhead.",
+                solution: "Engineered a low-latency controller interface running on an ESP32 micro-controller board. Wired isolated multi-channel relay switches allowing remote system controls through a dynamic local dashboard connected via Wi-Fi networks.",
+                stack: ["ESP32 Platform", "WiFi Protocol Gateways", "Multi-Channel Relays", "Web Sockets Control"],
+                impact: "Integrated secure appliance management, displaying capabilities in embedded IoT and functional firmware systems."
+            },
+            {
+                code: "[BLUEPRINT_03]",
+                title: "3 DOF Robotic Arm Controller",
+                application: "Kinematics, Servo Positioning & Joint Mechanics",
+                problem: "Complex multi-axis movement trajectories are difficult to design and calibrate using basic mechanical assemblies without precision control.",
+                solution: "Constructed a 3-axis positional manipulator using high-torque servo motors on an Arduino platform. Calculated basic kinematic joints coordinates to safely pick and place objects within target physical coordinates.",
+                stack: ["Arduino Logic", "PWM Angle Tuning", "SolidWorks 3D CAD", "Multi-Axis Kinematics"],
+                impact: "Developed a functional pick-and-place rig with clean motion control, showing proficiency in robotics design and testing."
+            },
+            {
+                code: "[BLUEPRINT_04]",
+                title: "Micro-Environment Monitoring Hub",
+                application: "Instrumentation & Process Limits Monitoring",
+                problem: "Variable industrial workspaces require steady monitoring of temperature and humidity conditions to protect delicate control components.",
+                solution: "Configured an active sensor monitoring rig matching a DHT11 environmental sensor to an Arduino micro-controller. Built a persistent display routine displaying limits on an alphanumeric LCD and driving sirens upon threshold break.",
+                stack: ["DHT11 Sensor Hub", "Liquid Crystal Interfacing", "Piezo Siren Circuitry", "Interrupt Warning Loops"],
+                impact: "Assembled a robust industrial environmental safety loop capable of preventing overheating in sensitive electrical enclosures."
+            }
+        ];
+
+        // System Diagnostic Modal Operations
+        function openProjectModal(index) {
+            const project = projectsDb[index];
+            if (!project) return;
+
+            // Map content fields
+            document.getElementById('modalProjCode').textContent = project.code;
+            document.getElementById('modalProjTitle').textContent = project.title;
+            document.getElementById('modalProjApplication').textContent = project.application;
+            document.getElementById('modalProjProblem').textContent = project.problem;
+            document.getElementById('modalProjSolution').textContent = project.solution;
+            document.getElementById('modalProjImpact').textContent = project.impact;
+
+            // Generate stack badges dynamically
+            const stackContainer = document.getElementById('modalProjStack');
+            stackContainer.innerHTML = '';
+            project.stack.forEach(tech => {
+                const badge = document.createElement('span');
+                badge.className = 'text-[10px] font-mono px-2 py-1 bg-zinc-900 border border-zinc-800 text-zinc-400 rounded-lg';
+                badge.textContent = tech;
+                stackContainer.appendChild(badge);
+            });
+
+            // Make modal window visible
+            const modal = document.getElementById('projectModal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Stop viewport background scroll
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = ''; // Resume viewport background scroll
+        }
+
+        // Overlay backdrop click event handler
+        document.getElementById('modalOverlay').addEventListener('click', closeProjectModal);
+
+        // Smooth viewport scrolling performance calculation
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scrollProgress').style.width = scrolled + '%';
+        });
+
+        // Form submission interception
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            document.getElementById('formSuccess').classList.remove('hidden');
+        }
+
+        function resetForm() {
+            document.getElementById('contactForm').reset();
+            document.getElementById('formSuccess').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
